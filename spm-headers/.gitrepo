@@ -5,8 +5,8 @@
 ;
 [subrepo]
 	remote = https://github.com/SeekyCt/spm-headers.git
-	branch = master
-	commit = 688d955223471a9c420c40fe5cfc09bcda1fdef9
-	parent = 81f693a2685df4897aa38188f7fbdecf5518c968
+	branch = spm-loaders
+	commit = 94db5224bfab832f327defb3a3c7180a234c9e5a
+	parent = c74be55dd660ca92f50ce282cc3f8d0ccbab586f
 	method = merge
-	cmdver = 0.4.5
+	cmdver = 0.4.9
