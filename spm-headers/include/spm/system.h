@@ -5,6 +5,8 @@
 #pragma once
 
 #include <common.h>
+#include <stdlib.h>
+#include <wii/mtx.h>
 #include <wii/mtx.h>
 
 CPP_WRAPPER(spm::system)
@@ -34,36 +36,35 @@ typedef f32 (IntplUserFunc)(s32, s32, f32, f32);
 
 #ifdef DECOMP
 
-// TODO: figure out what's going on with the assert if statement in decomp
-// assert in evtmgr.c line 161 is incompatible with (condition) == false
-// assertf dan.c line 144 is incompatible with !(condition)
-// assertf dvdmgr.c line 51 is incompatible with bool check = (condition); !check
-
-#define assert(line, condition, message) \
+#define SPM_ASSERT_NM(line, condition) \
     do \
     { \
-        bool check = (condition); \
-        if (!check) __assert2(__FILE__, line, #condition, message); \
+        if ((condition) == false) __assert(__FILE__, line, #condition); \
     } while (0)
 
-#define assertf(line, condition, message, ...) \
+#define SPM_ASSERT(line, condition, ...) \
     do \
     { \
-        if ((condition) == false) __assert2(__FILE__, line, #condition, message, __VA_ARGS__); \
+        if ((condition) == false) __assert2(__FILE__, line, #condition, __VA_ARGS__); \
     } while (0)
 
 #else
 
-#define assert(condition, message) \
-    if (!(condition)) spm::system::__assert2(__FILE__, __LINE__, #condition, message)
+#define SPM_ASSERT_NM(condition) \
+    if (!(condition)) spm::system::__assert(__FILE__, __LINE__, #condition)
 
-#define assertf(condition, message, ...) \
-    if (!(condition)) spm::system::__assert2(__FILE__, __LINE__, #condition, message, __VA_ARGS__)
+#define SPM_ASSERT(condition, ...) \
+    if (!(condition)) spm::system::__assert2(__FILE__, __LINE__, #condition, __VA_ARGS__)
 
 #endif
 
-#define RAND_MAX 0x7fff
-
+/*
+    Used to check flags
+*/
+inline bool flag(u32 flags, u32 mask)
+{
+    return (flags & mask) != 0;
+}
 
 /*
     Initialises an unused mutex
@@ -89,9 +90,8 @@ s32 NORETURN ATTRIBUTE_FORMAT(printf, 4, 5) __assert2(
 
 /*
     Rounds a float to an int
-    Deadstripped, always inlined
 */
-s32 roundi(f32 x);
+STRIPPED(s32 roundi(f32 x))
 
 /*
     Adjusts an angle to be 0 <= x < 360
@@ -144,9 +144,8 @@ void sysRandInit();
 
 /*
     Gets the current screen draw token
-    Deadstripped, always inlined
 */
-u16 sysGetToken();
+STRIPPED(u16 sysGetToken())
 
 /*
     Waits until the next screen draw, or max 100ms

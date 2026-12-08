@@ -21,13 +21,13 @@ It is recommended to use this with [git subrepo](https://github.com/ingydotnet/g
 
 For use in decomp, the `include` and `decomp` folders should be added to the include path, and the preprocessor define `DECOMP` should be used.
 
-### Testing
-
-The `SKIP_PPCDIS` preprocessor define will stop `ppcdis.h` being included.
-
 ## Mods
 
-For use in mods, the `include` and `mod` folder should be added to the include path and an lst from `linker` should be used. If including your compiler's C++ standard library, the preprocessor define `USE_STL` should be used.
+For use in mods, the `include` and `mod` folders should be added to the include path and an lst from `linker` should be used. Mods should include their compiler's standard library headers (do not use `-nostdinc`), though linking it is not required (so `-nostdlib` is fine).
+
+Optionally, you may wish to add the preprocessor define `RELAX_NAMESPACING` to allow omitting the namespaces (for example, `spm::memory::MemWork` becomes `MemWork`).
+
+**Warning**: NW4R headers are probably unsafe to use with GCC currently
 
 # Licensing
 
@@ -37,7 +37,7 @@ Everything under the `mod` folder is available under the GPLv3 license as it's d
 
 # Symbols
 
-Currently, symbols are manually added and ported as needed. Any symbols that are missing from the lsts here can be found in the [decomp symbols yml](https://github.com/SeekyCt/spm-decomp/blob/master/config/symbols.yml) for eu0. In the future, that yml will become part of this repo and the lsts will be auto generated based on it.
+Currently, symbols are manually added and ported as needed. Any symbols that are missing from the lsts here can be found in the [decomp symbols.txt](https://github.com/SeekyCt/spm-decomp/blob/master/config/EU0/symbols.txt) for eu0. In the future, that yml will become part of this repo and the lsts will be auto generated based on it.
 
 # Contributing
 

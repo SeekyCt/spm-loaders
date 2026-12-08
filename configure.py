@@ -69,7 +69,6 @@ MACHDEP = ' '.join([
     "-nostdlib", # Don't link std lib
     "-lgcc", # Link gcc helper functions
     "-mregnames", # Enable r prefix for registers in asm
-    "-nostdinc", # Disable including std lib headers
     "-ffreestanding", # Tell compiler environment isn't hosted
 ])
 
